@@ -1,4 +1,5 @@
-import { placeholder, experiences } from "../data/portfolio.js";
+import { experiences } from "../data/portfolio.js";
+import Pending from "./Pending.jsx";
 
 export default function Experience() {
   return (
@@ -7,6 +8,10 @@ export default function Experience() {
         <div className="section-heading-block">
           <p className="eyebrow">05 — ACTIVITIES</p>
           <h2 id="experience-title">Experience &amp; Organizational Activities</h2>
+          <p className="section-note">
+            Campus organization or committee experience is not listed here
+            because it has not been confirmed yet.
+          </p>
         </div>
 
         <div className="resume-list">
@@ -14,40 +19,53 @@ export default function Experience() {
             <article className="resume-entry" key={item.id}>
               <div className="resume-meta">
                 <span className="entry-category">{item.type}</span>
-                {item.isPlaceholder && (
-                  <span className="placeholder-badge">Placeholder entry</span>
-                )}
               </div>
 
               <div className="resume-body">
                 <h3>{item.title}</h3>
                 <p className="entry-subtitle">{item.organization}</p>
+
                 <dl className="resume-fields">
                   <div>
-                    <dt>Role / division</dt>
-                    <dd className={item.role === placeholder ? "placeholder-text" : undefined}>
-                      {item.role}
-                    </dd>
+                    <dt>Position</dt>
+                    <dd>{item.role}</dd>
+                  </div>
+                  <div>
+                    <dt>Employment type</dt>
+                    <dd>{item.employmentType}</dd>
                   </div>
                   <div>
                     <dt>Period</dt>
-                    <dd className={item.period === placeholder ? "placeholder-text" : undefined}>
-                      {item.period}
-                    </dd>
+                    <dd>{item.period}</dd>
+                  </div>
+                  <div>
+                    <dt>Duration</dt>
+                    <dd>{item.duration}</dd>
+                  </div>
+                  <div>
+                    <dt>Location</dt>
+                    <dd>{item.location}</dd>
                   </div>
                 </dl>
+
                 <p>{item.description}</p>
-                <p className="field-label">Contributions</p>
-                <ul className="plain-list">
-                  {item.contributions.map((contribution) => (
-                    <li
-                      key={contribution}
-                      className={contribution === placeholder ? "placeholder-text" : undefined}
-                    >
-                      {contribution}
-                    </li>
-                  ))}
-                </ul>
+
+                {item.skills.length > 0 && (
+                  <>
+                    <p className="field-label">Skills</p>
+                    <ul className="inline-list">
+                      {item.skills.map((skill) => (
+                        <li key={skill}>{skill}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                {item.note && (
+                  <p className="entry-note">
+                    <Pending>{item.note}</Pending>
+                  </p>
+                )}
               </div>
             </article>
           ))}

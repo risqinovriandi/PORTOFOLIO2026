@@ -1,4 +1,5 @@
-import { placeholder, skillGroups } from "../data/portfolio.js";
+import { skillGroups } from "../data/portfolio.js";
+import Pending from "./Pending.jsx";
 
 export default function Skills() {
   return (
@@ -8,8 +9,9 @@ export default function Skills() {
           <p className="eyebrow">03 — CAPABILITIES</p>
           <h2 id="skills-title">Technical Skills</h2>
           <p className="section-note">
-            Grouped by area. Technology names are added only when verified; no
-            proficiency percentages are shown.
+            Technology names come from the projects and programs listed on this
+            page. Categories that are not confirmed yet are marked openly instead
+            of being estimated.
           </p>
         </div>
 
@@ -17,13 +19,17 @@ export default function Skills() {
           {skillGroups.map((group) => (
             <article className="skill-card" key={group.title}>
               <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item} className={item === placeholder ? "placeholder-text" : undefined}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              {group.items.length > 0 ? (
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="skill-pending">
+                  <Pending />
+                </p>
+              )}
             </article>
           ))}
         </div>
