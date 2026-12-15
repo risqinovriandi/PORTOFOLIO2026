@@ -1,4 +1,5 @@
-import { placeholder, projects } from "../data/portfolio.js";
+import { projects } from "../data/portfolio.js";
+import Pending from "./Pending.jsx";
 
 export default function Projects() {
   return (
@@ -8,8 +9,9 @@ export default function Projects() {
           <p className="eyebrow">04 — PROJECT EXPERIENCE</p>
           <h2 id="projects-title">Project Experience</h2>
           <p className="section-note">
-            No verified project details have been provided yet. The entry below
-            documents the format only and must be replaced before publishing.
+            Project entries below use only confirmed information. Fields that are
+            still unconfirmed are marked “Not yet confirmed.” rather than filled
+            with estimates.
           </p>
         </div>
 
@@ -18,9 +20,6 @@ export default function Projects() {
             <article className="resume-entry" key={project.id}>
               <div className="resume-meta">
                 <span className="entry-category">{project.category}</span>
-                {project.isPlaceholder && (
-                  <span className="placeholder-badge">Placeholder entry</span>
-                )}
               </div>
 
               <div className="resume-body">
@@ -30,33 +29,29 @@ export default function Projects() {
                 <dl className="resume-fields">
                   <div>
                     <dt>Role</dt>
-                    <dd className={project.role === placeholder ? "placeholder-text" : undefined}>
-                      {project.role}
-                    </dd>
+                    <dd>{project.role}</dd>
                   </div>
                   <div>
                     <dt>Period</dt>
-                    <dd className={project.period === placeholder ? "placeholder-text" : undefined}>
-                      {project.period}
-                    </dd>
+                    <dd>{project.period || <Pending />}</dd>
                   </div>
                   <div>
                     <dt>Technologies</dt>
                     <dd>
-                      <ul className="inline-list">
-                        {project.technologies.map((item) => (
-                          <li key={item} className={item === placeholder ? "placeholder-text" : undefined}>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                      {project.technologies.length > 0 ? (
+                        <ul className="inline-list">
+                          {project.technologies.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <Pending>Not fully confirmed.</Pending>
+                      )}
                     </dd>
                   </div>
                   <div>
                     <dt>Output / result</dt>
-                    <dd className={project.outcome === placeholder ? "placeholder-text" : undefined}>
-                      {project.outcome}
-                    </dd>
+                    <dd>{project.outcome || <Pending />}</dd>
                   </div>
                   <div>
                     <dt>GitHub repository</dt>
@@ -66,7 +61,7 @@ export default function Projects() {
                           {project.repository}
                         </a>
                       ) : (
-                        <span className="placeholder-text">Not provided — add only a verified repository URL.</span>
+                        <Pending>Not available yet.</Pending>
                       )}
                     </dd>
                   </div>
@@ -75,9 +70,7 @@ export default function Projects() {
                 <p className="field-label">Responsibilities</p>
                 <ul className="plain-list">
                   {project.responsibilities.map((item) => (
-                    <li key={item} className={item === placeholder ? "placeholder-text" : undefined}>
-                      {item}
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>

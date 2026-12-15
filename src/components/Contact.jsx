@@ -1,8 +1,6 @@
 import { profile } from "../data/portfolio.js";
 
 export default function Contact() {
-  const hasEmail = Boolean(profile.email);
-
   return (
     <section className="section section-border contact-section" id="contact" aria-labelledby="contact-title">
       <div className="shell">
@@ -10,51 +8,47 @@ export default function Contact() {
           <p className="eyebrow">07 — CONTACT</p>
           <h2 id="contact-title">Contact</h2>
           <p className="section-note">
-            Verified contact details have not been provided yet. Add them in
-            <code> src/data/portfolio.js</code> before publishing.
+            Reach Risqi directly through email, WhatsApp, LinkedIn, or GitHub.
           </p>
         </div>
 
         <div className="contact-layout">
           <div className="prose">
             <p>
-              Risqi is open to opportunities, collaborations, and conversations
-              about information technology once verified contact channels are
-              available.
+              Risqi is open to internship opportunities, collaborations, and
+              conversations about information technology, Internet of Things, and
+              web development.
             </p>
             <dl className="contact-list">
-              {profile.socials.map((item) => (
-                <div key={item.label}>
-                  <dt>{item.label}</dt>
+              {profile.contactChannels.map((channel) => (
+                <div key={channel.label}>
+                  <dt>{channel.label}</dt>
                   <dd>
-                    {item.url ? (
-                      <a href={item.url} target="_blank" rel="noreferrer">
-                        {item.url}
-                      </a>
-                    ) : (
-                      <span className="placeholder-text">
-                        Not provided — add a verified {item.label.toLowerCase()} detail.
-                      </span>
-                    )}
+                    <a
+                      href={channel.href}
+                      target={channel.href.startsWith("http") ? "_blank" : undefined}
+                      rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
+                    >
+                      {channel.value}
+                    </a>
                   </dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <aside className="contact-action" aria-label="Contact action">
-            {hasEmail ? (
-              <a
-                className="button button-primary"
-                href={`mailto:${profile.email}?subject=Hello%20Risqi`}
-              >
-                Send an email
-              </a>
-            ) : (
-              <button className="button button-primary" type="button" disabled>
-                Add verified email to enable contact
-              </button>
-            )}
+          <aside className="contact-action" aria-label="Contact actions">
+            <a className="button button-primary" href={`mailto:${profile.email}`}>
+              Email Risqi
+            </a>
+            <a
+              className="button button-secondary"
+              href={profile.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
+            </a>
           </aside>
         </div>
       </div>

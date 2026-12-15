@@ -29,11 +29,6 @@ export default function Education() {
                 <dd>{education.expectedGraduation}</dd>
               </div>
             </dl>
-            <ul className="plain-list">
-              {education.details.map((detail) => (
-                <li key={detail}>{detail}</li>
-              ))}
-            </ul>
           </div>
         </article>
       </div>
